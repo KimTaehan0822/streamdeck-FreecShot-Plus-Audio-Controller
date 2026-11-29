@@ -4,6 +4,7 @@ import { t } from '../i18n.js'
 import { dbText } from '../obs/volume.js'
 import { KEY, fitText, frame, plainText, type Overlay } from './svg.js'
 import { LINE_HEIGHT, nameBlock } from './text.js'
+import { fitText as measuredFit, levelSize } from './meters/measure.js'
 
 export type MeterStyle = 'standard' | 'wide'
 export type ChannelMode = 'lr' | 'combined'
@@ -211,8 +212,12 @@ export function renderButtonFader(v: ObsMeterView, role: FaderRole): string {
 	}
 	const row = (t: string, cy: number, fill = WHITE) => plainText(KEY / 2, base(cy * u, size), fitText(t, size, KEY - 4), { size, fill })
 	const volume = dbText(v.volumeDb)
-	const level = `${levelText(v.levels.combined)} dB`
-	const levelRow = () => (v.muted ? row(t('muted'), 83, RED) : row(level, 83))
+	const l = v.levels
+	const level = v.channels === 'combined' ? `${levelText(l.combined)} dB` : `L ${levelText(l.left)} R ${levelText(l.right)}`
+	// The level keeps one size, set by its widest form, so it fits and does not jump as the values move.
+	const ls = levelSize(level, size, KEY - 8, 12)
+	const levelRow = () =>
+		v.muted ? row(t('muted'), 83, RED) : plainText(KEY / 2, base(83 * u, ls), measuredFit(level, ls, KEY - 4), { size: ls, fill: WHITE })
 	let text = second ? '' : nameBlock(v.name, nameBox)
 	if (vertical) text += second ? levelRow() : plainText(KEY / 2, volumeBaseline, fitText(volume, 24, KEY - 16), { size: 24, fill: volumeFill(v) })
 	else text += second ? row(volume, 83, volumeFill(v)) : levelRow()

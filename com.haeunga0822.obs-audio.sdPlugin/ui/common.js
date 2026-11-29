@@ -52,6 +52,7 @@ function showMeterFields() {
 	for (const el of document.querySelectorAll('.vu-only')) el.style.display = dial === 'vu' || key === 'vu' ? '' : 'none'
 	for (const el of document.querySelectorAll('.plugin-only')) el.style.display = dial === 'plugin' || key === 'plugin' ? '' : 'none'
 	for (const el of document.querySelectorAll('[data-design]')) el.style.display = design[el.dataset.design] === 'plugin' ? '' : 'none'
+	for (const el of document.querySelectorAll('[data-novu]')) el.style.display = design[el.dataset.novu] === 'vu' ? 'none' : ''
 }
 SDPIComponents.streamDeckClient.getGlobalSettings().then((g) => {
 	meterChoice.dial = g?.meterDesign ?? 'plugin'

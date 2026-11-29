@@ -132,7 +132,7 @@ test('meters have an OBS-style dB scale next to thin L/R bars on the dial, both 
 	assert.ok(renderButtonFader(view(), 'top').includes('>-10<'))
 	assert.ok(renderButtonFader(view(), 'left').includes('>-50<'))
 	assert.ok(!renderButtonFader(view(), 'top').includes('>-30<'), 'no label cut in half at the seam')
-	assert.ok(renderButtonFader(view(), 'bottom').includes('>-14.0 dB<'), 'level text not cut')
+	assert.ok(renderButtonFader(view({ channels: 'combined' }), 'bottom').includes('>-14.0 dB<'), 'level text not cut')
 	const key = renderVolumeKey({ name: 'Mic', volumeDb: -6, meter, overlay: 'none' })
 	assert.ok(key.includes('>-20<') && key.includes('>-40<'))
 })
@@ -140,9 +140,9 @@ test('meters have an OBS-style dB scale next to thin L/R bars on the dial, both 
 test('button faders use the TotalMix layout: big centred name and volume on the first key, level on the second', () => {
 	const top = renderButtonFader(view(), 'top')
 	assert.match(top, /<text x="72" y="[0-9.]+"[^>]*font-size="24"[^>]*>-6.0 dB</)
-	assert.match(renderButtonFader(view(), 'bottom'), /<text x="72" y="129.6"[^>]*font-size="28.8"[^>]*>-14.0 dB</)
+	assert.match(renderButtonFader(view({ channels: 'combined' }), 'bottom'), /<text x="72" y="129.6"[^>]*font-size="28.8"[^>]*>-14.0 dB</)
 	assert.match(renderButtonFader(view(), 'right'), /<text x="72" y="129.6"[^>]*>-6.0 dB</)
-	assert.match(renderButtonFader(view(), 'left'), /<text x="72" y="129.6"[^>]*>-14.0 dB</)
+	assert.match(renderButtonFader(view({ channels: 'combined' }), 'left'), /<text x="72" y="129.6"[^>]*>-14.0 dB</)
 	const mutedTop = renderButtonFader(view({ muted: true }), 'top')
 	assert.ok(mutedTop.includes('-6.0 dB') && !mutedTop.includes('MUTED'))
 	assert.match(renderButtonFader(view({ muted: true }), 'bottom'), /<text x="72" y="129.6"[^>]*>MUTED</)
@@ -188,7 +188,7 @@ test('vertical two-key fader: wider meter, readable name and scale', () => {
 test('two-key faders: one name line, so the meter is the same size for every source', () => {
 	for (const role of ['top', 'left']) {
 		const svgs = ['Mic', '2.NoneRecord', 'Desktop Audio Capture'].map((name) => renderButtonFader(view({ name }), role))
-		for (const svg of svgs) assert.equal([...svg.matchAll(/<text x="72"[^>]*text-anchor="middle"[^>]*>(?![-+]?[0-9.]+ dB)[^<]+</g)].length, 1, `${role}: one name line`)
+		for (const svg of svgs) assert.equal([...svg.matchAll(/<text x="72"[^>]*text-anchor="middle"[^>]*>(?![-+]?[0-9.]+ dB|L -)[^<]+</g)].length, 1, `${role}: one name line`)
 		assert.ok(svgs.every((svg) => meterTop(svg) === meterTop(svgs[0])), `${role}: ${svgs.map(meterTop).join(' ')}`)
 		assert.ok(sizeOf(svgs[1], '2.NoneRecord') >= 19)
 	}
@@ -509,5 +509,15 @@ test('horizontal two-key fader numbers (14 px) keep a clear gap at every start',
 		for (const db of [0, -10, -20, -40, -50, -60]) assert.ok(top.includes(`>${db}<`), `vertical default keeps ${db}`)
 	} finally {
 		setMeterFloor(-60)
+	}
+})
+
+test('the plugin two-key fader follows Level text: L/R whole, or one combined value', () => {
+	const levelOf = (svg) => [...svg.matchAll(/<text[^>]*>([^<]*)/g)].map((m) => m[1]).find((t) => t.startsWith('L ') || /^-?[\d.]+ dB$|^-inf dB$/.test(t) && t !== '-6.0 dB')
+	for (const role of ['bottom', 'left']) {
+		const lr = levelOf(renderButtonFader(view({ channels: 'lr' }), role))
+		assert.match(lr ?? '', /^L -?[\d.inf]+ +R -?[\d.inf]+$/, `${role} lr`)
+		assert.ok(!lr.includes('…'), `${role} lr cut`)
+		assert.match(levelOf(renderButtonFader(view({ channels: 'combined' }), role)) ?? '', / dB$/, `${role} combined`)
 	}
 })

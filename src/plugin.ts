@@ -13,6 +13,7 @@ import { PttAction } from './actions/ptt.js'
 import { TalkbackAction } from './actions/talkback.js'
 import type { ObsAction } from './runtime/base-action.js'
 import { normalizeSettings, sourceOf } from './runtime/settings.js'
+import { recoverSettings } from './runtime/settings-backup.js'
 import { talkbackStore } from './runtime/talkback-store.js'
 
 // The Stream Deck app keeps no console output; send errors to the plugin's logs folder instead.
@@ -97,17 +98,25 @@ async function freecshotSetup(): Promise<void> {
 
 // Wait for typing to settle so each keystroke does not restart the connection.
 let debounce: NodeJS.Timeout | undefined
+/** Settings from the app, or the backup when the app hands over empty or partial ones (see ./runtime/settings-backup.ts). */
+function recover(raw: unknown): JsonObject {
+	const { settings, restored } = recoverSettings(raw)
+	// Written back so the settings screen shows them too.
+	if (restored) streamDeck.settings.setGlobalSettings(settings as JsonObject).catch(() => {})
+	return settings as JsonObject
+}
 streamDeck.settings.onDidReceiveGlobalSettings((ev) => {
-	globals = ev.settings
-	applyLanguage(ev.settings)
-	applyMeterFloor(ev.settings)
-	applyMeterDesign(ev.settings)
+	const settings = recover(ev.settings)
+	globals = settings
+	applyLanguage(settings)
+	applyMeterFloor(settings)
+	applyMeterDesign(settings)
 	clearTimeout(debounce)
-	debounce = setTimeout(() => apply(ev.settings), 500)
+	debounce = setTimeout(() => apply(settings), 500)
 })
 for (const action of actions) streamDeck.actions.registerAction(action)
 await streamDeck.connect()
-const initial = await streamDeck.settings.getGlobalSettings()
+const initial = recover(await streamDeck.settings.getGlobalSettings())
 globals = initial
 applyLanguage(initial)
 applyMeterFloor(initial)

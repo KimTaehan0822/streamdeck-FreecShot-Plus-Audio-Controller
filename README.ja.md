@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md) | **日本語**
 
-**バージョン:** 1.1.1
+**バージョン:** 1.1.2
 
 Elgato Stream Deck のキーとダイヤルで **FreecShot Plus** の音声ミキサーを操作するプラグインです。音量、ミュート、プッシュトゥトーク、トークバック、音声モニタリング、バランスをキー一つで操作でき、キーとダイヤルの画面にレベルメーターを表示します。
 
@@ -78,6 +78,7 @@ FreecShot Plus には WebSocket サーバーが内蔵されていますが、最
 
 ## トラブルシューティング
 
+- **Stream Deck を再起動すると接続情報やメーターデザインなどの設定が初期化される:** 一部の Windows アップデート後、Stream Deck アプリが保存済みのプラグイン設定を読み込めないことがあります。1.1.2 からプラグインが設定(WebSocket パスワードを含む)を `%APPDATA%\com.haeunga0822.freecshot-audio\settings-backup.json` にもバックアップし、アプリが読み込めないときはこのバックアップから復元します。バックアップは設定を一度変更した時点から作られます。
 - **ずっと OFFLINE のまま:** FreecShot Plus を終了した状態で自動設定をもう一度押し、結果の文を確認してください。エラーはプラグインのログ(`%appdata%\Elgato\StreamDeck\Plugins\com.haeunga0822.freecshot-audio.sdPlugin\logs`)に残ります。
 - **「ほかのプログラムがこのポートを使っています」:** Port に別の数字(1024〜65535)を入れてもう一度押してください。
 - **元に戻す:** FreecShot Plus を終了し、設定フォルダーの `config.json.bak-…` を `config.json` として戻してください。

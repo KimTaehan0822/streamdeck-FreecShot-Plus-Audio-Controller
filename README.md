@@ -2,7 +2,7 @@
 
 **한국어** | [English](README.en.md) | [日本語](README.ja.md)
 
-**버전:** 1.1.1
+**버전:** 1.1.2
 
 Elgato Stream Deck의 키와 다이얼로 **프릭샷플러스(FreecShot Plus)** 오디오 믹서를 조작하는 플러그인입니다. 볼륨, 뮤트, Push to talk, 토크백, 오디오 모니터링, 밸런스를 키 하나로 다루고, 키와 다이얼 화면에서 레벨 미터를 볼 수 있습니다.
 
@@ -78,6 +78,7 @@ OBS용 [Web-Socket Audio Controller](https://github.com/KimTaehan0822/streamdeck
 
 ## 문제 해결
 
+- **Stream Deck을 다시 켜면 접속 정보나 미터 디자인 등 설정이 초기화돼요:** 일부 Windows 업데이트 뒤로 Stream Deck 앱이 저장된 플러그인 설정을 읽지 못하는 경우가 있습니다. 1.1.2부터 플러그인이 설정(WebSocket 비밀번호 포함)을 `%APPDATA%\com.haeunga0822.freecshot-audio\settings-backup.json`에도 백업해 두고, 앱이 설정을 읽지 못하면 이 백업으로 되살립니다. 백업은 설정을 한 번 바꾼 뒤부터 만들어집니다.
 - **계속 OFFLINE:** 프릭샷플러스를 끈 상태에서 자동 설정을 다시 누르고, 결과 문구를 확인하세요. 오류는 플러그인 로그(`%appdata%\Elgato\StreamDeck\Plugins\com.haeunga0822.freecshot-audio.sdPlugin\logs`)에 남습니다.
 - **"다른 프로그램이 이 포트를 쓰고 있습니다":** Port에 다른 숫자(1024–65535)를 넣고 다시 누르세요.
 - **원래대로 되돌리기:** 프릭샷플러스를 끄고, 설정 폴더의 `config.json.bak-…` 파일을 `config.json`으로 바꿔 넣으세요.

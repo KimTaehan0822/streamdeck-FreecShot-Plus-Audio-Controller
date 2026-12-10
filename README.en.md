@@ -2,7 +2,7 @@
 
 [한국어](README.md) | **English** | [日本語](README.ja.md)
 
-**Version:** 1.1.1
+**Version:** 1.1.2
 
 Control the **FreecShot Plus** audio mixer with the keys and dials of an Elgato Stream Deck. Volume, mute, push to talk, talkback, audio monitoring and balance are one key away, and the keys and dial screens show level meters.
 
@@ -78,6 +78,7 @@ See the PDF manual for every action's options. The features match the OBS editio
 
 ## Troubleshooting
 
+- **Settings such as the connection or the meter design reset when Stream Deck restarts:** after some Windows updates the Stream Deck app cannot read back saved plugin settings. From 1.1.2 the plugin also keeps a copy (WebSocket password included) in `%APPDATA%\com.haeunga0822.freecshot-audio\settings-backup.json` and restores it when the app cannot read its own. The copy is made once you change a setting.
 - **It stays OFFLINE:** with FreecShot Plus closed, press auto setup again and read the result line. Errors are written to the plugin log (`%appdata%\Elgato\StreamDeck\Plugins\com.haeunga0822.freecshot-audio.sdPlugin\logs`).
 - **"Another program uses this port":** enter another Port (1024–65535) and press again.
 - **Undo:** close FreecShot Plus and put a `config.json.bak-…` file from the settings folder back as `config.json`.

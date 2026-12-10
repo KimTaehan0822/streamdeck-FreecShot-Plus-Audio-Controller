@@ -3,7 +3,7 @@
 	"SDKVersion": 2,
 	"UUID": "com.haeunga0822.obs-audio",
 	"Name": "Web-Socket Audio Controller",
-	"Version": "1.1.1.0",
+	"Version": "1.1.2.0",
 	"Author": "김탄2",
 	"Icon": "imgs/plugin",
 	"Category": "Web-Socket Audio Controller",
@@ -11,7 +11,7 @@
 	"Description": "OBS audio mixer meters, volume, mute, push to talk, monitoring and balance over obs-websocket.",
 	"CodePath": "bin/plugin.js",
 	"Nodejs": {
-		"Version": "20"
+		"Version": "24"
 	},
 	"OS": [
 		{

@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Web-Socket Audio Controller for FreecShot Plus Stream Deck Plugin Manual</h1>
-<p><time datetime="2026-11-30">2026-11-30</time> · Version 1.1.1</p>
+<p><time datetime="2026-12-11">2026-12-11</time> · Version 1.1.2</p>
 <p>A plugin that controls the volume, mute, monitoring and balance of the <strong>FreecShot Plus</strong> audio mixer from a Stream Deck, and shows level meters on the keys and dial screens. It installs separately from the OBS edition of Web-Socket Audio Controller, so you can use OBS and FreecShot Plus side by side.</p>
 <p>Made by <strong>김탄2 (Kimtan2)</strong></p>
 
@@ -237,6 +237,7 @@
 <tr><td>Source list is empty</td><td>Not connected yet</td><td>The list fills once connected. If not, see OFFLINE</td></tr>
 <tr><td>A repeat does not stop</td><td>The key release was missed</td><td>Press that key once more</td></tr>
 <tr><td>Still quiet after Talkback</td><td>The key was deleted while on, or FreecShot Plus disconnected</td><td>Check the FreecShot Plus connection. If the key was deleted, restore the volume in FreecShot Plus</td></tr>
+<tr><td>Settings reset on every restart</td><td>After some Windows updates the Stream Deck app cannot read saved settings</td><td>From 1.1.2 the plugin restores them from its backup in <code>%APPDATA%\com.haeunga0822.freecshot-audio\settings-backup.json</code> (password included). Save the settings once to create it</td></tr>
 </tbody></table>
 </section>
 

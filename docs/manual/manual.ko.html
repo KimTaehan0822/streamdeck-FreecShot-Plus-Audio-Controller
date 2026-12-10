@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Web-Socket Audio Controller 스트림덱 플러그인 사용설명서</h1>
-<p><time datetime="2026-11-30">2026-11-30</time> · 버전 1.1.1</p>
+<p><time datetime="2026-12-11">2026-12-11</time> · 버전 1.1.2</p>
 <p>스트림덱으로 OBS 오디오 믹서의 볼륨, 뮤트, 모니터링, 밸런스를 바로 조절하고, 키와 다이얼 화면에서 레벨 미터를 보는 플러그인입니다.</p>
 <p>만든 사람: <strong>김탄2</strong></p>
 
@@ -235,6 +235,7 @@
 <tr><td>Source 목록이 비어 있음</td><td>아직 연결 전</td><td>연결되면 목록이 채워짐. 안 되면 OFFLINE 항목 확인</td></tr>
 <tr><td>반복이 안 멈춤</td><td>키를 놓은 신호를 못 받음</td><td>그 키를 한 번 더 누르기</td></tr>
 <tr><td>토크백을 껐는데 소리가 작음</td><td>켜진 채 키를 지웠거나 OBS 연결이 끊김</td><td>OBS 연결을 확인. 키를 지웠다면 OBS에서 볼륨을 직접 되돌리기</td></tr>
+<tr><td>다시 켤 때마다 설정이 초기화됨</td><td>일부 Windows 업데이트 뒤로 Stream Deck 앱이 저장된 설정을 못 읽음</td><td>1.1.2부터 플러그인이 <code>%APPDATA%\com.haeunga0822.obs-audio\settings-backup.json</code>의 백업(비밀번호 포함)으로 되살림. 설정을 한 번 다시 저장하면 백업이 만들어짐</td></tr>
 </tbody></table>
 </section>
 

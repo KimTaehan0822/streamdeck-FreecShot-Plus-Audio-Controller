@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Web-Socket Audio Controller Stream Deck プラグイン 取扱説明書</h1>
-<p><time datetime="2026-11-30">2026-11-30</time> · バージョン 1.1.1</p>
+<p><time datetime="2026-12-11">2026-12-11</time> · バージョン 1.1.2</p>
 <p>Stream Deck から OBS 音声ミキサーの音量、ミュート、モニタリング、バランスを操作し、キーとダイヤルの画面でレベルメーターを表示するプラグインです。</p>
 <p>作者: <strong>김탄2(Kimtan2)</strong></p>
 
@@ -234,6 +234,7 @@
 <tr><td>Source 一覧が空</td><td>まだ接続していない</td><td>接続すると一覧が出ます。出ない場合は OFFLINE の項目を確認</td></tr>
 <tr><td>繰り返しが止まらない</td><td>キーを離した信号を受け取れなかった</td><td>そのキーをもう一度押す</td></tr>
 <tr><td>トークバックをオフにしても音が小さい</td><td>オンのままキーを削除した、または OBS との接続が切れた</td><td>OBS との接続を確認。キーを削除した場合は OBS で音量を直接戻す</td></tr>
+<tr><td>起動するたびに設定が初期化される</td><td>一部の Windows アップデート後、Stream Deck アプリが保存済みの設定を読み込めない</td><td>1.1.2 からプラグインが <code>%APPDATA%\com.haeunga0822.obs-audio\settings-backup.json</code> のバックアップ(パスワードを含む)から復元。設定を一度保存し直すとバックアップが作られる</td></tr>
 </tbody></table>
 </section>
 

@@ -2,7 +2,7 @@
 
 **한국어** | [English](README.en.md) | [日本語](README.ja.md)
 
-**버전:** 1.1.1
+**버전:** 1.1.2
 
 Elgato Stream Deck의 키와 다이얼로 **OBS 오디오 믹서**를 조작하는 플러그인입니다. 볼륨, 뮤트, Push to talk, 토크백, 오디오 모니터링, 밸런스를 키 하나로 다루고, 키와 다이얼 화면에서 OBS와 같은 모양의 레벨 미터를 볼 수 있습니다. OBS에 들어 있는 **obs-websocket**으로 직접 통신하므로 다른 프로그램은 필요 없습니다.
 
@@ -117,6 +117,7 @@ Mute, Push to talk / Push to mute, Talkback, Audio monitoring 키는 ON/OFF 상�
 
 ## 문제 해결
 
+- **Stream Deck을 다시 켜면 접속 정보나 미터 디자인 등 설정이 초기화돼요:** 일부 Windows 업데이트 뒤로 Stream Deck 앱이 저장된 플러그인 설정을 읽지 못하는 경우가 있습니다. 1.1.2부터 플러그인이 설정(WebSocket 비밀번호 포함)을 `%APPDATA%\com.haeunga0822.obs-audio\settings-backup.json`에도 백업해 두고, 앱이 설정을 읽지 못하면 이 백업으로 되살립니다. 백업은 설정을 한 번 바꾼 뒤부터 만들어집니다.
 - **계속 OFFLINE이에요:** OBS의 **도구 → WebSocket 서버 설정**에서 서버가 켜져 있는지, 포트와 비밀번호가 플러그인 설정과 같은지 확인하세요. 오류 내용은 플러그인 로그(`%appdata%\Elgato\StreamDeck\Plugins\com.haeunga0822.obs-audio.sdPlugin\logs`)에 남습니다.
 - **레벨 미터가 움직이지 않아요:** 그 소스에 실제로 소리가 들어오는지 OBS 오디오 믹서에서 확인하세요.
 - **토크백을 껐는데 소리가 작아요:** 토글이 켜진 채 키를 지우면 소스가 줄어든 채 남습니다. OBS에서 볼륨을 직접 되돌리고, 다음부터는 끄고 나서 지우세요.

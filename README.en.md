@@ -2,7 +2,7 @@
 
 [한국어](README.md) | **English** | [日本語](README.ja.md)
 
-**Version:** 1.1.1
+**Version:** 1.1.2
 
 Control the **OBS audio mixer** with the keys and dials of an Elgato Stream Deck. Volume, mute, push to talk, talkback, audio monitoring and balance are one key away, and the keys and dial screens show level meters that look like the ones in OBS. The plugin talks to OBS directly over its built-in **obs-websocket**, so no other program is needed.
 
@@ -115,6 +115,7 @@ See the PDF manual for every action's options.
 
 ## Troubleshooting
 
+- **Settings such as the connection or the meter design reset when Stream Deck restarts:** after some Windows updates the Stream Deck app cannot read back saved plugin settings. From 1.1.2 the plugin also keeps a copy (WebSocket password included) in `%APPDATA%\com.haeunga0822.obs-audio\settings-backup.json` and restores it when the app cannot read its own. The copy is made once you change a setting.
 - **It stays OFFLINE:** in OBS **Tools → WebSocket Server Settings**, check that the server is on and that the port and password match the plugin's settings. Errors are written to the plugin log (`%appdata%\Elgato\StreamDeck\Plugins\com.haeunga0822.obs-audio.sdPlugin\logs`).
 - **The level meter does not move:** check in the OBS audio mixer that the source actually receives audio.
 - **Still quiet after turning Talkback off:** deleting a key while its Toggle is on leaves the sources lowered. Restore the volume in OBS, and turn the key off before deleting it next time.

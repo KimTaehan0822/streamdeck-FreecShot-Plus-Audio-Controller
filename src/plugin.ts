@@ -13,7 +13,7 @@ import { PttAction } from './actions/ptt.js'
 import { TalkbackAction } from './actions/talkback.js'
 import type { ObsAction } from './runtime/base-action.js'
 import { normalizeSettings, sourceOf } from './runtime/settings.js'
-import { recoverSettings } from './runtime/settings-backup.js'
+import { backupFiles, settingsKeeper } from './runtime/settings-backup.js'
 import { talkbackStore } from './runtime/talkback-store.js'
 
 // The Stream Deck app keeps no console output; send errors to the plugin's logs folder instead.
@@ -91,34 +91,40 @@ async function freecshotSetup(): Promise<void> {
 	if (r.ok) {
 		globals = { ...globals, host: '127.0.0.1', port: String(r.port), password: r.password }
 		await streamDeck.settings.setGlobalSettings(globals)
+		keeper.fromScreen(globals)
 		apply(globals)
 	} else console.error(`FreecShot setup: ${r.reason}`)
 	await streamDeck.ui.sendToPropertyInspector({ event: 'freecshotSetup', ok: r.ok, reason: r.ok ? 'ok' : r.reason }).catch(() => {})
 }
 
-// Wait for typing to settle so each keystroke does not restart the connection.
-let debounce: NodeJS.Timeout | undefined
-/** Settings from the app, or the backup when the app hands over empty or partial ones (see ./runtime/settings-backup.ts). */
-function recover(raw: unknown): JsonObject {
-	const { settings, restored } = recoverSettings(raw)
-	// Written back so the settings screen shows them too.
-	if (restored) streamDeck.settings.setGlobalSettings(settings as JsonObject).catch(() => {})
-	return settings as JsonObject
-}
-streamDeck.settings.onDidReceiveGlobalSettings((ev) => {
-	const settings = recover(ev.settings)
+/** Everything but the connection applies at once. */
+function applyLook(settings: JsonObject): void {
 	globals = settings
 	applyLanguage(settings)
 	applyMeterFloor(settings)
 	applyMeterDesign(settings)
+}
+
+/** The plugin's own copy of these settings, for when the app loses them (see ./runtime/settings-backup.ts). */
+const keeper = settingsKeeper({
+	files: backupFiles(FLAVOUR.uuid),
+	get: () => streamDeck.settings.getGlobalSettings(),
+	set: (s) => streamDeck.settings.setGlobalSettings(s as JsonObject),
+	apply: (s) => {
+		applyLook(s as JsonObject)
+		apply(s)
+	},
+})
+
+// Wait for typing to settle so each keystroke does not restart the connection.
+let debounce: NodeJS.Timeout | undefined
+streamDeck.settings.onDidReceiveGlobalSettings((ev) => {
+	const settings = keeper.fromScreen(ev.settings) as JsonObject
+	applyLook(settings)
 	clearTimeout(debounce)
 	debounce = setTimeout(() => apply(settings), 500)
 })
 for (const action of actions) streamDeck.actions.registerAction(action)
 await streamDeck.connect()
-const initial = recover(await streamDeck.settings.getGlobalSettings())
-globals = initial
-applyLanguage(initial)
-applyMeterFloor(initial)
-applyMeterDesign(initial)
-apply(initial)
+streamDeck.ui.onDidAppear(() => void keeper.refresh())
+await keeper.start()
